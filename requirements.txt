@@ -1,0 +1,12 @@
+numpy
+pandas
+pyarrow
+scikit-learn
+xgboost
+shap
+matplotlib
+rich
+streamlit
+requests
+pytest
+ruff

@@ -1,0 +1,21 @@
+# secrets
+.env
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+
+# data (download with scripts, never commit)
+*.pcap
+*.pcapng
+data/raw/
+data/processed/
+logs/
+
+# models
+models/*.pkl
+models/*.joblib
