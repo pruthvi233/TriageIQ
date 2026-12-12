@@ -1,7 +1,8 @@
-"""Count raw alerts per scenario from Suricata eve.json files.
+"""Count alerts per scenario from Suricata eve.json files.
 
-Produces results/scale.json - the first real numbers for the project
-(scenarios, raw alerts, unique signatures). Usage:
+Separates capture artifacts (e.g. "invalid checksum" events caused by NIC checksum
+offload when capturing on the same machine) from usable alerts, so the numbers we
+report later are honest. Writes results/scale.json. Usage:
     python -m pipeline.count_alerts [suricata_dir] [output_json]
 """
 import json
@@ -9,9 +10,17 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+# Signatures that describe how the traffic was captured, not what the traffic did.
+ARTIFACT_MARKERS = ("invalid checksum",)
+
+
+def is_artifact(signature):
+    sig = (signature or "").lower()
+    return any(marker in sig for marker in ARTIFACT_MARKERS)
+
 
 def summarize(eve_path):
-    alerts = flows = 0
+    raw = artifacts = flows = 0
     sigs = Counter()
     first = last = None
     with open(eve_path, "r", encoding="utf-8", errors="replace") as f:
@@ -27,14 +36,20 @@ def summarize(eve_path):
             if kind == "flow":
                 flows += 1
             elif kind == "alert":
-                alerts += 1
-                sigs[ev.get("alert", {}).get("signature", "unknown")] += 1
+                raw += 1
+                sig = ev.get("alert", {}).get("signature", "unknown")
+                if is_artifact(sig):
+                    artifacts += 1
+                    continue
+                sigs[sig] += 1
                 ts = ev.get("timestamp")
                 if ts:
                     first = ts if first is None or ts < first else first
                     last = ts if last is None or ts > last else last
     return {
-        "alerts": alerts,
+        "alerts": raw,
+        "artifact_alerts": artifacts,
+        "usable_alerts": raw - artifacts,
         "flows": flows,
         "unique_signatures": len(sigs),
         "top_signatures": sigs.most_common(5),
@@ -46,24 +61,25 @@ def summarize(eve_path):
 def main(root="data/raw/suricata", out="results/scale.json"):
     root = Path(root)
     scenarios = {}
-    all_sigs = set()
     for eve in sorted(root.glob("*/eve.json")):
-        info = summarize(eve)
-        scenarios[eve.parent.name] = info
-        all_sigs.update(sig for sig, _ in info["top_signatures"])
+        scenarios[eve.parent.name] = summarize(eve)
+    total_raw = sum(s["alerts"] for s in scenarios.values())
+    total_art = sum(s["artifact_alerts"] for s in scenarios.values())
     result = {
         "scenarios": len(scenarios),
-        "total_alerts": sum(s["alerts"] for s in scenarios.values()),
+        "total_raw_alerts": total_raw,
+        "total_artifact_alerts": total_art,
+        "total_usable_alerts": total_raw - total_art,
         "total_flows": sum(s["flows"] for s in scenarios.values()),
         "per_scenario": scenarios,
     }
     Path(out).parent.mkdir(parents=True, exist_ok=True)
     with open(out, "w") as f:
         json.dump(result, f, indent=2)
-    print(f"{'scenario':40} {'alerts':>8} {'flows':>8} {'sigs':>6}")
+    print(f"{'scenario':36} {'raw':>7} {'artifact':>9} {'usable':>7} {'flows':>7} {'sigs':>5}")
     for name, s in scenarios.items():
-        print(f"{name:40} {s['alerts']:>8} {s['flows']:>8} {s['unique_signatures']:>6}")
-    print(f"\nTOTAL: {result['scenarios']} scenarios, {result['total_alerts']} raw alerts -> {out}")
+        print(f"{name:36} {s['alerts']:>7} {s['artifact_alerts']:>9} {s['usable_alerts']:>7} {s['flows']:>7} {s['unique_signatures']:>5}")
+    print(f"\nTOTAL: {result['scenarios']} scenarios | raw {total_raw} | artifacts {total_art} | usable {total_raw - total_art} -> {out}")
     return result
 
 
