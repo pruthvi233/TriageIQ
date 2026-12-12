@@ -1,0 +1,15 @@
+{
+  "scenarios": 1,
+  "total_alerts": 0,
+  "total_flows": 8,
+  "per_scenario": {
+    "sanity_testmynids": {
+      "alerts": 0,
+      "flows": 8,
+      "unique_signatures": 0,
+      "top_signatures": [],
+      "first_alert": null,
+      "last_alert": null
+    }
+  }
+}
