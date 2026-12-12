@@ -9,5 +9,9 @@ for ip in "$@"; do
   pk=$(tshark -r "$pcap" -Y "ip.addr==$ip" 2>/dev/null | wc -l)
   al=0
   [ -f "$eve" ] && al=$(jq -c --arg ip "$ip" 'select(.event_type=="alert" and (.src_ip==$ip or .dest_ip==$ip))' "$eve" | wc -l)
-  echo "$ip   packets: $pk   alerts: $al"
+  if [ "$pk" -eq 0 ]; then
+    echo "!!! $ip   NOT FOUND IN PCAP - check for a typo"
+  else
+    echo "OK  $ip   packets: $pk   alerts: $al"
+  fi
 done
