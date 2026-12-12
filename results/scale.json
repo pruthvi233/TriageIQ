@@ -1,11 +1,216 @@
 {
-  "scenarios": 1,
-  "total_alerts": 0,
-  "total_flows": 8,
+  "scenarios": 8,
+  "total_raw_alerts": 30483,
+  "total_artifact_alerts": 29625,
+  "total_usable_alerts": 858,
+  "total_flows": 3383,
   "per_scenario": {
-    "sanity_testmynids": {
-      "alerts": 0,
-      "flows": 8,
+    "2024-11-26_nemotodes": {
+      "alerts": 127,
+      "artifact_alerts": 0,
+      "usable_alerts": 127,
+      "flows": 296,
+      "unique_signatures": 6,
+      "top_signatures": [
+        [
+          "ET INFO HTTP traffic on port 443 (POST)",
+          58
+        ],
+        [
+          "ET REMOTE_ACCESS NetSupport Remote Admin Checkin",
+          58
+        ],
+        [
+          "SURICATA Applayer Detect protocol only one direction",
+          5
+        ],
+        [
+          "ET REMOTE_ACCESS NetSupport Remote Admin Response",
+          4
+        ],
+        [
+          "ET INFO Microsoft Connection Test",
+          1
+        ]
+      ],
+      "first_alert": "2024-11-26T10:19:38.458138+0530",
+      "last_alert": "2024-11-26T11:13:29.682016+0530"
+    },
+    "2026-01-31_lumma": {
+      "alerts": 55,
+      "artifact_alerts": 0,
+      "usable_alerts": 55,
+      "flows": 315,
+      "unique_signatures": 12,
+      "top_signatures": [
+        [
+          "ET MALWARE Observed Win32/Lumma Stealer Related Domain (whitepepper .su) in TLS SNI",
+          16
+        ],
+        [
+          "ET MALWARE Win32/Lumma Stealer Related CnC Domain in DNS Lookup (whitepepper .su)",
+          10
+        ],
+        [
+          "ET DNS Query for .su TLD (Soviet Union) Often Malware Related",
+          10
+        ],
+        [
+          "ET INFO HTTP Request to .su TLD (Soviet Union) Often Malware Related",
+          6
+        ],
+        [
+          "ET DNS Query for .cc TLD",
+          4
+        ]
+      ],
+      "first_alert": "2026-01-28T04:34:03.908927+0530",
+      "last_alert": "2026-01-28T04:36:13.639272+0530"
+    },
+    "2026-02-28_easyas123": {
+      "alerts": 561,
+      "artifact_alerts": 0,
+      "usable_alerts": 561,
+      "flows": 795,
+      "unique_signatures": 5,
+      "top_signatures": [
+        [
+          "ET INFO HTTP traffic on port 443 (POST)",
+          264
+        ],
+        [
+          "ET REMOTE_ACCESS NetSupport Remote Admin Checkin",
+          264
+        ],
+        [
+          "SURICATA HTTP Response excessive header repetition",
+          30
+        ],
+        [
+          "ET REMOTE_ACCESS NetSupport Remote Admin Response",
+          2
+        ],
+        [
+          "ET INFO Microsoft Connection Test",
+          1
+        ]
+      ],
+      "first_alert": "2026-03-01T01:25:06.482909+0530",
+      "last_alert": "2026-03-01T05:46:28.527212+0530"
+    },
+    "2026-08-09_firsttolast": {
+      "alerts": 41,
+      "artifact_alerts": 0,
+      "usable_alerts": 41,
+      "flows": 620,
+      "unique_signatures": 7,
+      "top_signatures": [
+        [
+          "ET MALWARE FormBook CnC Checkin (GET) M5",
+          18
+        ],
+        [
+          "SURICATA HTTP Response excessive header repetition",
+          15
+        ],
+        [
+          "SURICATA HTTP Unexpected Request body",
+          3
+        ],
+        [
+          "ET INFO Microsoft Connection Test",
+          2
+        ],
+        [
+          "ET DNS Query for .cc TLD",
+          1
+        ]
+      ],
+      "first_alert": "2026-08-09T07:37:32.442433+0530",
+      "last_alert": "2026-08-09T07:51:09.845539+0530"
+    },
+    "2026-09-11_kongtuke": {
+      "alerts": 16,
+      "artifact_alerts": 0,
+      "usable_alerts": 16,
+      "flows": 341,
+      "unique_signatures": 4,
+      "top_signatures": [
+        [
+          "SURICATA HTTP Response excessive header repetition",
+          10
+        ],
+        [
+          "ET EXPLOIT_KIT LandUpdate808 Domain in DNS Lookup (aatthews .cfd)",
+          2
+        ],
+        [
+          "ET INFO Observed DNS Query to .cfd TLD",
+          2
+        ],
+        [
+          "SURICATA STREAM excessive retransmissions",
+          2
+        ]
+      ],
+      "first_alert": "2026-09-12T01:35:56.328762+0530",
+      "last_alert": "2026-09-12T01:56:18.092000+0530"
+    },
+    "2026-10-01_natureforce": {
+      "alerts": 45,
+      "artifact_alerts": 0,
+      "usable_alerts": 45,
+      "flows": 322,
+      "unique_signatures": 10,
+      "top_signatures": [
+        [
+          "ET HUNTING Single NULL Byte Port 443",
+          36
+        ],
+        [
+          "ET INFO Microsoft Connection Test",
+          1
+        ],
+        [
+          "ET INFO Executable Download from dotted-quad Host",
+          1
+        ],
+        [
+          "ET HUNTING curl User-Agent to Dotted Quad",
+          1
+        ],
+        [
+          "SURICATA HTTP Response excessive header repetition",
+          1
+        ]
+      ],
+      "first_alert": "2026-10-02T00:57:27.845472+0530",
+      "last_alert": "2026-10-02T01:37:37.645263+0530"
+    },
+    "benign_browsing_01": {
+      "alerts": 2895,
+      "artifact_alerts": 2882,
+      "usable_alerts": 13,
+      "flows": 421,
+      "unique_signatures": 2,
+      "top_signatures": [
+        [
+          "ET DNS Query for .to TLD",
+          12
+        ],
+        [
+          "ET INFO Session Traversal Utilities for NAT (STUN Binding Request On Non-Standard High Port)",
+          1
+        ]
+      ],
+      "first_alert": "2026-12-12T14:42:05.967488+0530",
+      "last_alert": "2026-12-12T14:43:37.286021+0530"
+    },
+    "benign_browsing_02": {
+      "alerts": 26743,
+      "artifact_alerts": 26743,
+      "usable_alerts": 0,
+      "flows": 273,
       "unique_signatures": 0,
       "top_signatures": [],
       "first_alert": null,
