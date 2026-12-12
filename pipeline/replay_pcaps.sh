@@ -14,6 +14,7 @@ shopt -s nullglob
 count=0
 for pcap in "$PCAP_DIR"/*.pcap "$PCAP_DIR"/*.pcapng; do
   name="$(basename "${pcap%.*}")"
+  if [ -n "${ONLY:-}" ] && [[ "$name" != *"$ONLY"* ]]; then continue; fi
   out="$OUT_DIR/$name"
   rm -rf "$out"; mkdir -p "$out"
   echo "[*] Replaying: $name"
