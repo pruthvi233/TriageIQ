@@ -1,9 +1,9 @@
 {
-  "scenarios": 8,
-  "total_raw_alerts": 30483,
-  "total_artifact_alerts": 29625,
-  "total_usable_alerts": 858,
-  "total_flows": 3383,
+  "scenarios": 11,
+  "total_raw_alerts": 31044,
+  "total_artifact_alerts": 30184,
+  "total_usable_alerts": 860,
+  "total_flows": 68997,
   "per_scenario": {
     "2024-11-26_nemotodes": {
       "alerts": 127,
@@ -215,6 +215,46 @@
       "top_signatures": [],
       "first_alert": null,
       "last_alert": null
+    },
+    "lab_hydra_ssh": {
+      "alerts": 145,
+      "artifact_alerts": 145,
+      "usable_alerts": 0,
+      "flows": 9,
+      "unique_signatures": 0,
+      "top_signatures": [],
+      "first_alert": null,
+      "last_alert": null
+    },
+    "lab_nmap_scan": {
+      "alerts": 286,
+      "artifact_alerts": 285,
+      "usable_alerts": 1,
+      "flows": 65597,
+      "unique_signatures": 1,
+      "top_signatures": [
+        [
+          "SURICATA Applayer Detect protocol only one direction",
+          1
+        ]
+      ],
+      "first_alert": "2026-12-15T16:30:27.056426+0530",
+      "last_alert": "2026-12-15T16:30:27.056426+0530"
+    },
+    "lab_vsftpd_exploit": {
+      "alerts": 130,
+      "artifact_alerts": 129,
+      "usable_alerts": 1,
+      "flows": 8,
+      "unique_signatures": 1,
+      "top_signatures": [
+        [
+          "GPL ATTACK_RESPONSE id check returned root",
+          1
+        ]
+      ],
+      "first_alert": "2026-12-15T17:07:27.308538+0530",
+      "last_alert": "2026-12-15T17:07:27.308538+0530"
     }
   }
 }
