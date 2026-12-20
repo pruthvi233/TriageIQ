@@ -1,0 +1,123 @@
+[
+  {
+    "incident_id": "2024-11-26_nemotodes__10.11.26.183__1",
+    "scenario": "2024-11-26_nemotodes",
+    "alert_count": 127,
+    "unique_signature_count": 6,
+    "external_ip_count": 4,
+    "duration_seconds": 3231.223878,
+    "best_severity": 1,
+    "has_malware_keyword": 1,
+    "label": 1
+  },
+  {
+    "incident_id": "2026-01-31_lumma__10.1.21.58__1",
+    "scenario": "2026-01-31_lumma",
+    "alert_count": 53,
+    "unique_signature_count": 10,
+    "external_ip_count": 6,
+    "duration_seconds": 124.110289,
+    "best_severity": 1,
+    "has_malware_keyword": 1,
+    "label": 1
+  },
+  {
+    "incident_id": "2026-01-31_lumma__10.1.21.2__1",
+    "scenario": "2026-01-31_lumma",
+    "alert_count": 2,
+    "unique_signature_count": 2,
+    "external_ip_count": 1,
+    "duration_seconds": 129.730345,
+    "best_severity": 3,
+    "has_malware_keyword": 0,
+    "label": 0
+  },
+  {
+    "incident_id": "2026-02-28_easyas123__10.2.28.88__1",
+    "scenario": "2026-02-28_easyas123",
+    "alert_count": 561,
+    "unique_signature_count": 5,
+    "external_ip_count": 6,
+    "duration_seconds": 15682.044303,
+    "best_severity": 2,
+    "has_malware_keyword": 1,
+    "label": 1
+  },
+  {
+    "incident_id": "2026-08-09_firsttolast__172.16.8.53__1",
+    "scenario": "2026-08-09_firsttolast",
+    "alert_count": 1,
+    "unique_signature_count": 1,
+    "external_ip_count": 1,
+    "duration_seconds": 0.0,
+    "best_severity": 3,
+    "has_malware_keyword": 0,
+    "label": 0
+  },
+  {
+    "incident_id": "2026-08-09_firsttolast__172.16.8.49__1",
+    "scenario": "2026-08-09_firsttolast",
+    "alert_count": 40,
+    "unique_signature_count": 7,
+    "external_ip_count": 18,
+    "duration_seconds": 817.403106,
+    "best_severity": 1,
+    "has_malware_keyword": 1,
+    "label": 1
+  },
+  {
+    "incident_id": "2026-09-11_kongtuke__10.9.11.135__1",
+    "scenario": "2026-09-11_kongtuke",
+    "alert_count": 16,
+    "unique_signature_count": 4,
+    "external_ip_count": 6,
+    "duration_seconds": 1221.763238,
+    "best_severity": 1,
+    "has_malware_keyword": 1,
+    "label": 1
+  },
+  {
+    "incident_id": "2026-10-01_natureforce__10.10.1.128__1",
+    "scenario": "2026-10-01_natureforce",
+    "alert_count": 45,
+    "unique_signature_count": 10,
+    "external_ip_count": 4,
+    "duration_seconds": 2409.799791,
+    "best_severity": 1,
+    "has_malware_keyword": 0,
+    "label": 1
+  },
+  {
+    "incident_id": "benign_browsing_01__172.20.10.3__1",
+    "scenario": "benign_browsing_01",
+    "alert_count": 13,
+    "unique_signature_count": 2,
+    "external_ip_count": 2,
+    "duration_seconds": 91.318533,
+    "best_severity": 2,
+    "has_malware_keyword": 0,
+    "label": 0
+  },
+  {
+    "incident_id": "lab_nmap_scan__192.168.56.1__1",
+    "scenario": "lab_nmap_scan",
+    "alert_count": 1,
+    "unique_signature_count": 1,
+    "external_ip_count": 1,
+    "duration_seconds": 0.0,
+    "best_severity": 3,
+    "has_malware_keyword": 0,
+    "label": 0
+  },
+  {
+    "incident_id": "lab_vsftpd_exploit__192.168.56.101__1",
+    "scenario": "lab_vsftpd_exploit",
+    "alert_count": 1,
+    "unique_signature_count": 1,
+    "external_ip_count": 1,
+    "duration_seconds": 0.0,
+    "best_severity": 2,
+    "has_malware_keyword": 1,
+    "label": 1
+  }
+]
