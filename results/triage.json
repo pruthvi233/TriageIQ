@@ -1,0 +1,123 @@
+{
+  "2024-11-26_nemotodes__10.11.26.183__1": {
+    "score": 0.941,
+    "label": "TRUE",
+    "summary": "The security incident involves a host at IP address 10.11.26.183, showing signs of malware activity based on multiple alerts and unique signature detection. This activity is indicative of a Remote Administration tool or similar malicious behavior, with the highest risk score of 0.941.",
+    "likely_technique": "The host likely engaged in Remote Administration or similar malicious activity, possibly using a tool like NetSupport.",
+    "next_steps": [
+      "Investigate the traffic patterns, especially those detected as Microsoft Connection Test and NetSupport activities.",
+      "Perform a full system scan and vulnerability assessment on the host to identify any malware or misconfigurations.",
+      "Monitor for further malicious activity and communications from the host, as it may be part of a larger compromise."
+    ]
+  },
+  "2026-01-31_lumma__10.1.21.58__1": {
+    "score": 0.97,
+    "label": "TRUE",
+    "summary": "The host 10.1.21.58 shows activity indicative of a Lumma Stealer infection, with a model risk score of 0.97, suggesting a high likelihood of a malicious activity. The host queried domains associated with the Lumma Stealer, including C&C domains in DNS lookups and observed related domains in TLS SNI. The activity includes multiple unique signatures related to malware and is indicative of reconnaissance and malware-related traffic.",
+    "likely_technique": "The observed activity aligns with known Lumma Stealer techniques, focusing on scanning and communication with C&C servers and related domains.",
+    "next_steps": [
+      "Initiate a containment process to isolate the host from the network if possible.",
+      "Perform a full forensic analysis on the host to identify any additional infections or compromised files.",
+      "Notify relevant stakeholders, such as the affected organization's security team and incident response team."
+    ]
+  },
+  "2026-01-31_lumma__10.1.21.2__1": {
+    "score": 0.093,
+    "label": "NOISE",
+    "summary": "The security incident involves a host 10.1.21.2 with two alerts related to potential malicious SMB traffic. This host scored a risk factor of 0.093, indicating a low risk, with multiple factors contributing to this score, including the presence of malware keywords and the use of unique signatures associated with the SURICATA system.",
+    "likely_technique": "The host likely experienced a SMB (Server Message Block) attack involving malformed responses or too many transactions, possibly indicative of a malware infection.",
+    "next_steps": [
+      "Monitor the host for any further unusual activity or changes in behavior.",
+      "Run a full system scan for any signs of malware or unauthorized access.",
+      "Contact the system owner to inform them of the potential security breach and review the incident's context and response strategy."
+    ]
+  },
+  "2026-02-28_easyas123__10.2.28.88__1": {
+    "score": 1.0,
+    "label": "TRUE",
+    "summary": "The security incident involves a host with a score of 1.0, indicating a high risk. The incident lasted for 4 hours and 21 minutes, and was characterized by various HTTP-related alerts, suggesting a potential exploit attempt or service check that could indicate malicious activity.",
+    "likely_technique": "A remote access or service check might have been performed by a known malicious tool or during a malicious activity.",
+    "next_steps": [
+      "Monitor the network for further HTTP-related activities from the external IPs.",
+      "Investigate the host's file system for any signs of malware, particularly those flagged by the has_malware_keyword.",
+      "Review system logs for any unusual activity, such as the execution of suspicious scripts or commands."
+    ]
+  },
+  "2026-08-09_firsttolast__172.16.8.53__1": {
+    "score": 0.075,
+    "label": "NOISE",
+    "summary": "The incident involves a host at IP address 172.16.8.53 that triggered an alert due to the presence of a unique signature associated with Microsoft's Connection Test tool. This incident has a low risk score of 0.075, indicating it is a low-risk event.",
+    "likely_technique": "The alert is likely related to a benign Microsoft tool activity.",
+    "next_steps": [
+      "Monitor the host for any further anomalies or unusual activities.",
+      "Review the firewall logs for any network traffic related to the Connection Test tool.",
+      "Document the incident for future reference and potential investigation."
+    ]
+  },
+  "2026-08-09_firsttolast__172.16.8.49__1": {
+    "score": 0.995,
+    "label": "TRUE",
+    "summary": "The security incident involves a system at IP address 172.16.8.49 that exhibited multiple suspicious activities, including a DNS query for the .cc TLD, a Microsoft connection test, and a Packed Executable Download. The system communicated with 18 external IPs, leading to a high risk score of 0.995.",
+    "likely_technique": "The system likely executed a Packed Executable Download, which is flagged as a high-risk activity and was the primary factor in the high score.",
+    "next_steps": [
+      "Continue monitoring the system for any further signs of malicious activity.",
+      "Apply security updates and patches to prevent the Microsoft connection test.",
+      "Review the external IPs to identify if any are legitimate or if there is suspicious activity originating from these IPs."
+    ]
+  },
+  "2026-09-11_kongtuke__10.9.11.135__1": {
+    "score": 0.903,
+    "label": "TRUE",
+    "summary": "The host 10.9.11.135 exhibited malicious activity, triggered by the presence of malware keywords and multiple external IP contacts, leading to a high risk score of 0.903.",
+    "likely_technique": "The observed behavior aligns with potential exploitation attempts via known vulnerabilities or malware.",
+    "next_steps": [
+      "Investigate the presence of malware keywords on the system to determine the type and potential severity.",
+      "Monitor the activity of the external IPs to identify any further communications or connections.",
+      "Run anti-virus and anti-malware scans on the host to clean any detected threats and isolate the machine from the network."
+    ]
+  },
+  "2026-10-01_natureforce__10.10.1.128__1": {
+    "score": 0.631,
+    "label": "TRUE",
+    "summary": "This security incident involves a host with the IP address 10.10.1.128, where multiple suspicious security signatures were observed, indicating potential malware activity and unusual network behavior. The incident has a model risk score of 0.631, suggesting it is moderately likely to be malicious based on a combination of unique signature count and best severity score.",
+    "likely_technique": "The incident is likely related to a known malicious activity pattern, possibly a reconnaissance or initial access technique, as indicated by multiple suspicious security signatures.",
+    "next_steps": [
+      "Investigate the host 10.10.1.128 for any known malware infections and perform a full malware scan.",
+      "Monitor network traffic for the same external IPs that were contacted by the host, as they may be involved in the attack.",
+      "Review the security policies and configurations of the host to identify any anomalies or potential weaknesses that could have led to the observed security incidents."
+    ]
+  },
+  "benign_browsing_01__172.20.10.3__1": {
+    "score": 0.289,
+    "label": "NOISE",
+    "summary": "The security host with IP 172.20.10.3 generated a low-risk score (0.289) based on the detection of known, low-severity security signals including DNS queries for the '.to' TLD and an INFO session traversal utility (STUN binding request). The host did not exhibit any indicators of compromise, showing only low-risk signals.",
+    "likely_technique": "Low-severity DNS and STUN signals detected in normal browsing activity.",
+    "next_steps": [
+      "Review the network activity around this time for any other unusual DNS queries or STUN requests that might indicate benign but unusual behavior.",
+      "Monitor the host for any changes in network connections or service usage that could be associated with legitimate but non-standard applications.",
+      "Consider increasing monitoring around the 'ET DNS Query for .to TLD' signature, as it is seen more frequently but still considered low-risk."
+    ]
+  },
+  "lab_nmap_scan__192.168.56.1__1": {
+    "score": 0.075,
+    "label": "NOISE",
+    "summary": "The host 192.168.56.1 was scanned by a tool like nmap, as indicated by the 'SURICATA Applayer Detect protocol only one direction' unique signature. No malware keywords were detected, and the scan lasted for a very short duration (2 seconds), which aligns with the low risk score of 0.075.",
+    "likely_technique": "Nmap port scan",
+    "next_steps": [
+      "Monitor the host for further anomalies or additional scans.",
+      "Review the network traffic to identify other machines that might have participated in the scan.",
+      "Run additional security checks to confirm the scan was legitimate and not an internal anomaly."
+    ]
+  },
+  "lab_vsftpd_exploit__192.168.56.101__1": {
+    "score": 0.372,
+    "label": "TRUE",
+    "summary": "The host 192.168.56.101 exhibited an unusual activity where a unique signature related to a potential root account response was detected, accompanied by the presence of a malware keyword, which led to a high score indicating a security incident. Additionally, the host communicated with an external IP, reducing the score slightly.",
+    "likely_technique": "A potential brute force attack or a compromised root account on the system.",
+    "next_steps": [
+      "Perform a full system scan to identify and remediate any detected malware.",
+      "Review system logs for any suspicious activity or changes.",
+      "Change root password and update all system files to ensure security."
+    ]
+  }
+}
