@@ -2,122 +2,155 @@
   "2024-11-26_nemotodes__10.11.26.183__1": {
     "score": 0.941,
     "label": "TRUE",
-    "summary": "The security incident involves a host at IP address 10.11.26.183, showing signs of malware activity based on multiple alerts and unique signature detection. This activity is indicative of a Remote Administration tool or similar malicious behavior, with the highest risk score of 0.941.",
-    "likely_technique": "The host likely engaged in Remote Administration or similar malicious activity, possibly using a tool like NetSupport.",
+    "summary": "The host 10.11.26.183 exhibited unusual behavior with 127 alerts over a 54 minute period, primarily involving Microsoft and NetSupport communications, and contacting external IPs. The model risk score is high due to the presence of malware keywords and the variety of unique signatures seen, indicating potential malicious activity.",
+    "likely_technique": "The behavior appears to align with reconnaissance and potentially malicious communications, suggesting an advanced persistent threat (APT) or a targeted attack.",
     "next_steps": [
-      "Investigate the traffic patterns, especially those detected as Microsoft Connection Test and NetSupport activities.",
-      "Perform a full system scan and vulnerability assessment on the host to identify any malware or misconfigurations.",
-      "Monitor for further malicious activity and communications from the host, as it may be part of a larger compromise."
-    ]
+      "Investigate the communication patterns with the external IPs to determine if they are part of a known attack vector.",
+      "Run endpoint detection and response (EDR) to look for malware and other malicious files on the host.",
+      "Review the system logs for any anomalies or suspicious activities that occurred during the attack window."
+    ],
+    "attack_technique_id": "T1595",
+    "attack_technique_name": "Active Scanning",
+    "attack_technique_status": "validated"
   },
   "2026-01-31_lumma__10.1.21.58__1": {
     "score": 0.97,
     "label": "TRUE",
-    "summary": "The host 10.1.21.58 shows activity indicative of a Lumma Stealer infection, with a model risk score of 0.97, suggesting a high likelihood of a malicious activity. The host queried domains associated with the Lumma Stealer, including C&C domains in DNS lookups and observed related domains in TLS SNI. The activity includes multiple unique signatures related to malware and is indicative of reconnaissance and malware-related traffic.",
-    "likely_technique": "The observed activity aligns with known Lumma Stealer techniques, focusing on scanning and communication with C&C servers and related domains.",
+    "summary": "The security incident involves a compromised host with the IP address 10.1.21.58, exhibiting multiple suspicious activities including DNS queries for .cc and .su TLDs, as well as HTTP requests related to .su TLDs, which are often associated with malware. The host has engaged in various malicious activities, such as querying and looking up CnC domains related to Win32/Lumma Stealer and has contacted external IPs known to be used by malware. The activity is marked as high risk based on the number of unique signatures observed and the presence of malware-related keywords.",
+    "likely_technique": "The behavior indicates potential Lumma Stealer malware activity on the compromised host, involving DNS queries and connections to known malicious domains.",
     "next_steps": [
-      "Initiate a containment process to isolate the host from the network if possible.",
-      "Perform a full forensic analysis on the host to identify any additional infections or compromised files.",
-      "Notify relevant stakeholders, such as the affected organization's security team and incident response team."
-    ]
+      "Monitor the external IPs to identify any further malicious activity.",
+      "Implement or enhance network segmentation to prevent lateral movement by the malware.",
+      "Scan the compromised host for any remaining malware or suspicious files using a whitelisted antivirus solution."
+    ],
+    "attack_technique_id": "T1041",
+    "attack_technique_name": "Exfiltration Over C2 Channel",
+    "attack_technique_status": "validated"
   },
   "2026-01-31_lumma__10.1.21.2__1": {
     "score": 0.093,
     "label": "NOISE",
-    "summary": "The security incident involves a host 10.1.21.2 with two alerts related to potential malicious SMB traffic. This host scored a risk factor of 0.093, indicating a low risk, with multiple factors contributing to this score, including the presence of malware keywords and the use of unique signatures associated with the SURICATA system.",
-    "likely_technique": "The host likely experienced a SMB (Server Message Block) attack involving malformed responses or too many transactions, possibly indicative of a malware infection.",
+    "summary": "The incident involves a host (10.1.21.2) with a low risk score (0.093) but multiple alerts triggered by suspicious SMB (Server Message Block) activity. The host experienced a duration of 30 minutes, with two alerts generated by the 'SURICATA SMB malformed response data' and 'SURICATA SMB too many transactions' unique signatures. No external IPs were contacted during the incident.",
+    "likely_technique": "The incident is likely related to a known attack vector for SMB protocol vulnerabilities.",
     "next_steps": [
-      "Monitor the host for any further unusual activity or changes in behavior.",
-      "Run a full system scan for any signs of malware or unauthorized access.",
-      "Contact the system owner to inform them of the potential security breach and review the incident's context and response strategy."
-    ]
+      "Investigate the host's network traffic and logs for any other anomalies related to SMB activity.",
+      "Run additional malware detection tools to see if any malware is present on the system.",
+      "Perform a vulnerability scan to identify if any SMB-related vulnerabilities exist on the host."
+    ],
+    "attack_technique_id": null,
+    "attack_technique_name": null,
+    "attack_technique_status": "NOT VALIDATED - outside local reference list"
   },
   "2026-02-28_easyas123__10.2.28.88__1": {
     "score": 1.0,
     "label": "TRUE",
-    "summary": "The security incident involves a host with a score of 1.0, indicating a high risk. The incident lasted for 4 hours and 21 minutes, and was characterized by various HTTP-related alerts, suggesting a potential exploit attempt or service check that could indicate malicious activity.",
-    "likely_technique": "A remote access or service check might have been performed by a known malicious tool or during a malicious activity.",
+    "summary": "This security incident involved a compromised host (10.2.28.88) with multiple alert signatures indicating potential malicious activity, including HTTP traffic, Microsoft Connection Test, and NetSupport Remote Admin Checkin/Response, over a period of 4 hours. The incident has a high risk score, highlighting concerns related to malware presence and prolonged activity duration.",
+    "likely_technique": "The observed activities align with a persistent access and malware infection scenario.",
     "next_steps": [
-      "Monitor the network for further HTTP-related activities from the external IPs.",
-      "Investigate the host's file system for any signs of malware, particularly those flagged by the has_malware_keyword.",
-      "Review system logs for any unusual activity, such as the execution of suspicious scripts or commands."
-    ]
+      "Deploy endpoint protection to detect and prevent further infections.",
+      "Review logs for any additional suspicious activity from the compromised host.",
+      "Perform a forensic analysis to identify the malware strain and understand its capabilities."
+    ],
+    "attack_technique_id": null,
+    "attack_technique_name": null,
+    "attack_technique_status": "NOT VALIDATED - outside local reference list"
   },
   "2026-08-09_firsttolast__172.16.8.53__1": {
     "score": 0.075,
     "label": "NOISE",
-    "summary": "The incident involves a host at IP address 172.16.8.53 that triggered an alert due to the presence of a unique signature associated with Microsoft's Connection Test tool. This incident has a low risk score of 0.075, indicating it is a low-risk event.",
-    "likely_technique": "The alert is likely related to a benign Microsoft tool activity.",
+    "summary": "The incident involves a host with IP address 172.16.8.53, showing a model risk score of 0.075. This incident is primarily associated with a unique signature from the ET INFO Microsoft Connection Test model, which has triggered one alert.",
+    "likely_technique": "The incident is likely related to an attempted Microsoft connection test, possibly indicating a security probe or reconnaissance activity.",
     "next_steps": [
-      "Monitor the host for any further anomalies or unusual activities.",
-      "Review the firewall logs for any network traffic related to the Connection Test tool.",
-      "Document the incident for future reference and potential investigation."
-    ]
+      "Monitor the host for any further signs of suspicious activity or unusual behavior.",
+      "Review logs for the period of the incident to identify any additional indicators of compromise.",
+      "Contact the internal security team to assess the risk and decide on the appropriate response."
+    ],
+    "attack_technique_id": "T1595",
+    "attack_technique_name": "Active Scanning",
+    "attack_technique_status": "validated"
   },
   "2026-08-09_firsttolast__172.16.8.49__1": {
     "score": 0.995,
     "label": "TRUE",
-    "summary": "The security incident involves a system at IP address 172.16.8.49 that exhibited multiple suspicious activities, including a DNS query for the .cc TLD, a Microsoft connection test, and a Packed Executable Download. The system communicated with 18 external IPs, leading to a high risk score of 0.995.",
-    "likely_technique": "The system likely executed a Packed Executable Download, which is flagged as a high-risk activity and was the primary factor in the high score.",
+    "summary": "The incident involves a host at IP address 172.16.8.49 with a model risk score of 0.995, indicating a high likelihood of malicious activity. The host engaged with 16 different external IPs over a 14-minute period, with multiple unique signatures indicating potential malicious activities such as DNS query, suspicious responses, and malware checks.",
+    "likely_technique": "The high-risk signatures and multiple external IPs suggest this could be an instance of malware distribution or reconnaissance activity.",
     "next_steps": [
-      "Continue monitoring the system for any further signs of malicious activity.",
-      "Apply security updates and patches to prevent the Microsoft connection test.",
-      "Review the external IPs to identify if any are legitimate or if there is suspicious activity originating from these IPs."
-    ]
+      "Initiate a forensic analysis on the host to identify any malicious files or processes.",
+      "Monitor the external IPs for further suspicious activity and establish a pattern of behavior.",
+      "Alert the incident response team to prepare for potential containment and eradication efforts."
+    ],
+    "attack_technique_id": "T1595",
+    "attack_technique_name": "Active Scanning",
+    "attack_technique_status": "validated"
   },
   "2026-09-11_kongtuke__10.9.11.135__1": {
     "score": 0.903,
     "label": "TRUE",
-    "summary": "The host 10.9.11.135 exhibited malicious activity, triggered by the presence of malware keywords and multiple external IP contacts, leading to a high risk score of 0.903.",
-    "likely_technique": "The observed behavior aligns with potential exploitation attempts via known vulnerabilities or malware.",
+    "summary": "The incident involves a host at 10.9.11.135 with a high risk score (0.903) due to multiple suspicious signatures and several external IP addresses involved, indicating potential exploitation of known vulnerabilities.",
+    "likely_technique": "Exploitation of known vulnerabilities by a landUpdate808 exploit kit.",
     "next_steps": [
-      "Investigate the presence of malware keywords on the system to determine the type and potential severity.",
-      "Monitor the activity of the external IPs to identify any further communications or connections.",
-      "Run anti-virus and anti-malware scans on the host to clean any detected threats and isolate the machine from the network."
-    ]
+      "Investigate the external IPs for further suspicious activity or potential command and control (C2) communications.",
+      "Perform a manual analysis of the host to identify any malware or suspicious files, and isolate the host if necessary.",
+      "Review recent security updates and ensure the host is fully patched against the known vulnerabilities associated with the detected signatures."
+    ],
+    "attack_technique_id": "T1190",
+    "attack_technique_name": "Exploit Public-Facing Application",
+    "attack_technique_status": "validated"
   },
   "2026-10-01_natureforce__10.10.1.128__1": {
     "score": 0.631,
     "label": "TRUE",
-    "summary": "This security incident involves a host with the IP address 10.10.1.128, where multiple suspicious security signatures were observed, indicating potential malware activity and unusual network behavior. The incident has a model risk score of 0.631, suggesting it is moderately likely to be malicious based on a combination of unique signature count and best severity score.",
-    "likely_technique": "The incident is likely related to a known malicious activity pattern, possibly a reconnaissance or initial access technique, as indicated by multiple suspicious security signatures.",
+    "summary": "The incident involves a host at 10.10.1.128 with a model risk score of 0.631, indicating a moderate risk. The host has been contacted by external IPs, with the most recent activity on October 2, 2026. The most significant factors behind the score include the presence of malware keywords and the use of multiple unique signatures, such as suspicious host queries, curl User-Agent use, and executable downloads, among others. The incident is characterized by a mix of security-related activities suggesting potential malicious activity.",
+    "likely_technique": "The incident likely involves the use of a known malicious technique that has keywords related to known malware.",
     "next_steps": [
-      "Investigate the host 10.10.1.128 for any known malware infections and perform a full malware scan.",
-      "Monitor network traffic for the same external IPs that were contacted by the host, as they may be involved in the attack.",
-      "Review the security policies and configurations of the host to identify any anomalies or potential weaknesses that could have led to the observed security incidents."
-    ]
+      "Investigate the executables and files downloaded from the suspicious host.",
+      "Check the network traffic for patterns that might indicate a potential botnet or command-and-control (C2) server.",
+      "Review logs for any signs of lateral movement or attempts to exfiltrate data."
+    ],
+    "attack_technique_id": null,
+    "attack_technique_name": null,
+    "attack_technique_status": "NOT VALIDATED - outside local reference list"
   },
   "benign_browsing_01__172.20.10.3__1": {
     "score": 0.289,
     "label": "NOISE",
-    "summary": "The security host with IP 172.20.10.3 generated a low-risk score (0.289) based on the detection of known, low-severity security signals including DNS queries for the '.to' TLD and an INFO session traversal utility (STUN binding request). The host did not exhibit any indicators of compromise, showing only low-risk signals.",
-    "likely_technique": "Low-severity DNS and STUN signals detected in normal browsing activity.",
+    "summary": "The host 172.20.10.3 was observed conducting DNS queries for the .to TLD, which is associated with the ET DNS Query for .to TLD unique signature. This activity also matched the ET INFO Session Traversal Utilities for NAT (STUN Binding Request On Non-Standard High Port) unique signature. The host exhibited a low level of risk (score of 0.289) based on the model's assessment of the factors like the presence of malware keywords, the number of unique signatures seen, and the best severity level.",
+    "likely_technique": "The host may have been attempting to communicate with a server that is using a non-standard high port for STUN Binding Request, possibly due to NAT traversal issues, or it could be indicative of a benign use of the .to TLD.",
     "next_steps": [
-      "Review the network activity around this time for any other unusual DNS queries or STUN requests that might indicate benign but unusual behavior.",
-      "Monitor the host for any changes in network connections or service usage that could be associated with legitimate but non-standard applications.",
-      "Consider increasing monitoring around the 'ET DNS Query for .to TLD' signature, as it is seen more frequently but still considered low-risk."
-    ]
+      "Monitor the host for further DNS activity related to the .to TLD.",
+      "Evaluate the .to TLD queries to ensure they are part of a legitimate browsing or communication session.",
+      "Consider the possibility of NAT traversal issues and configure the network if necessary to allow known normal traffic."
+    ],
+    "attack_technique_id": null,
+    "attack_technique_name": null,
+    "attack_technique_status": "NOT VALIDATED - outside local reference list"
   },
   "lab_nmap_scan__192.168.56.1__1": {
     "score": 0.075,
     "label": "NOISE",
-    "summary": "The host 192.168.56.1 was scanned by a tool like nmap, as indicated by the 'SURICATA Applayer Detect protocol only one direction' unique signature. No malware keywords were detected, and the scan lasted for a very short duration (2 seconds), which aligns with the low risk score of 0.075.",
-    "likely_technique": "Nmap port scan",
+    "summary": "The host 192.168.56.1 was scanned by an Nmap tool, indicating a potential security assessment or reconnaissance activity, with no indication of malware presence or unique signature abuse.",
+    "likely_technique": "Nmap scan for security assessment or reconnaissance.",
     "next_steps": [
-      "Monitor the host for further anomalies or additional scans.",
-      "Review the network traffic to identify other machines that might have participated in the scan.",
-      "Run additional security checks to confirm the scan was legitimate and not an internal anomaly."
-    ]
+      "Monitor the host for any unusual activity or changes in system behavior.",
+      "Review the network traffic and logs to identify any connection attempts that could be associated with the scan.",
+      "Perform a risk assessment on the host to determine if it is part of a larger security posture or if it was compromised during the scan."
+    ],
+    "attack_technique_id": "T1595",
+    "attack_technique_name": "Active Scanning",
+    "attack_technique_status": "validated"
   },
   "lab_vsftpd_exploit__192.168.56.101__1": {
     "score": 0.372,
     "label": "TRUE",
-    "summary": "The host 192.168.56.101 exhibited an unusual activity where a unique signature related to a potential root account response was detected, accompanied by the presence of a malware keyword, which led to a high score indicating a security incident. Additionally, the host communicated with an external IP, reducing the score slightly.",
-    "likely_technique": "A potential brute force attack or a compromised root account on the system.",
+    "summary": "The incident detected a potential exploitation of the vsftpd service on the host 192.168.56.101, indicated by the unique signature 'GPL ATTACK_RESPONSE id check returned root' and the presence of a malware keyword, which suggests a remote code execution attack.",
+    "likely_technique": "Potential vsftpd exploit leading to remote code execution.",
     "next_steps": [
-      "Perform a full system scan to identify and remediate any detected malware.",
-      "Review system logs for any suspicious activity or changes.",
-      "Change root password and update all system files to ensure security."
-    ]
+      "Investigate the vsftpd configuration and permissions to ensure they are secure.",
+      "Audit logs for any suspicious activities related to the vsftpd service.",
+      "Implement additional security measures such as rate limiting and stronger authentication mechanisms for the vsftpd service."
+    ],
+    "attack_technique_id": "T1190",
+    "attack_technique_name": "Exploit Public-Facing Application",
+    "attack_technique_status": "validated"
   }
 }

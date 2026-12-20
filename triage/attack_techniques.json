@@ -1,0 +1,13 @@
+{
+  "T1059": {"name": "Command and Scripting Interpreter", "keywords": ["command", "script", "clickfix", "shell"]},
+  "T1071": {"name": "Application Layer Protocol", "keywords": ["c2", "command and control", "http", "https", "beacon", "checkin", "check-in"]},
+  "T1105": {"name": "Ingress Tool Transfer", "keywords": ["download", "executable download", "payload"]},
+  "T1110": {"name": "Brute Force", "keywords": ["brute force", "password guess", "ssh brute"]},
+  "T1133": {"name": "External Remote Services", "keywords": ["remote access", "remote admin", "netsupport", "rat"]},
+  "T1190": {"name": "Exploit Public-Facing Application", "keywords": ["exploit", "backdoor", "vsftpd", "vulnerability"]},
+  "T1496": {"name": "Resource Hijacking", "keywords": ["cryptomining", "resource hijack"]},
+  "T1566": {"name": "Phishing", "keywords": ["phishing", "fake update", "clickfix", "social engineering"]},
+  "T1571": {"name": "Non-Standard Port", "keywords": ["non-standard port", "unusual port"]},
+  "T1595": {"name": "Active Scanning", "keywords": ["scan", "nmap", "port scan", "reconnaissance"]},
+  "T1041": {"name": "Exfiltration Over C2 Channel", "keywords": ["exfiltrat", "stealer", "data theft"]}
+}

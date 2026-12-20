@@ -1,10 +1,10 @@
 import json
-import sys
 from pathlib import Path
 
 import requests
 
 from triage.prompts import SYSTEM_PROMPT, build_user_prompt
+from triage.validate import validate_technique
 
 OLLAMA_URL = "http://localhost:11434/api/chat"
 MODEL = "qwen2.5:3b"
@@ -37,6 +37,16 @@ def validate(raw_text):
     return data, None
 
 
+def attach_technique(data):
+    """Always sets attack_technique_id/name/status, so a report can never show
+    a guessed technique without making clear whether it was validated."""
+    tech_id, tech_name = validate_technique(data.get("likely_technique", ""))
+    data["attack_technique_id"] = tech_id
+    data["attack_technique_name"] = tech_name
+    data["attack_technique_status"] = "validated" if tech_id else "NOT VALIDATED - outside local reference list"
+    return data
+
+
 def main(incidents_path="data/incidents_labeled.json", explain_path="results/explanations.json", out="results/triage.json"):
     incidents = {i["incident_id"]: i for i in json.loads(Path(incidents_path).read_text())}
     explanations = json.loads(Path(explain_path).read_text())
@@ -53,16 +63,18 @@ def main(incidents_path="data/incidents_labeled.json", explain_path="results/exp
         data, error = validate(raw)
 
         if error:
-            print(f"[FALLBACK] {incident_id}: {error}")
             data = {
                 "summary": f"Incident on host {inc.get('host','unknown')} with {inc['alert_count']} alert(s); model score {exp['score']}. LLM explanation unavailable ({error}).",
-                "likely_technique": "unknown - LLM output invalid",
+                "likely_technique": "",
                 "next_steps": ["Review raw alerts manually", "Check external IPs against threat intel"],
             }
 
+        data = attach_technique(data)
         results[incident_id] = {"score": exp["score"], "label": inc["label"], **data}
+
         tag = "TRUE " if inc["label"] == "TRUE" else "NOISE"
-        print(f"[{tag}] {incident_id}  score={exp['score']}")
+        tech_line = f"{data['attack_technique_id']} - {data['attack_technique_name']}" if data["attack_technique_id"] else "[NOT VALIDATED]"
+        print(f"[{tag}] {incident_id}  score={exp['score']}  technique={tech_line}")
         print(f"        {data['summary']}")
 
     Path(out).parent.mkdir(parents=True, exist_ok=True)
