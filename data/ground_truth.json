@@ -1,13 +1,159 @@
 {
-  "2024-11-26_nemotodes": {"victims": ["10.11.26.183"], "attackers": ["194.180.191.64", "104.26.1.231"], "expected_true_incidents": 1},
-  "2026-01-31_lumma": {"victims": ["10.1.21.58"], "attackers": ["153.92.1.49"], "expected_true_incidents": 1},
-  "2026-02-28_easyas123": {"victims": ["10.2.28.88"], "attackers": ["45.131.214.85"], "expected_true_incidents": 1},
-  "2026-08-09_firsttolast": {"victims": ["172.16.8.49"], "not_infected": ["172.16.8.53"], "attackers": ["172.64.155.76","146.59.71.167","38.182.168.246","45.130.41.161","172.67.162.153","121.54.163.148","173.46.81.201"], "expected_true_incidents": 1},
-  "2026-09-11_kongtuke": {"victims": ["10.9.11.135"], "attackers": [], "expected_true_incidents": 1, "note": "attacker IP not published for this exercise; host match plus .cfd domain lookup is the evidence"},
-  "2026-10-01_natureforce": {"victims": ["10.10.1.128"], "attackers": ["107.175.82.242", "195.63.128.106"], "expected_true_incidents": 1},
-  "lab_nmap_scan": {"victims": ["192.168.56.101"], "attackers": ["192.168.56.1"], "expected_true_incidents": 0, "note": "attack occurred, zero usable alerts - not detected by ET Open rules"},
-  "lab_hydra_ssh": {"victims": ["192.168.56.101"], "attackers": ["192.168.56.1"], "expected_true_incidents": 0, "note": "attack occurred, zero usable alerts - not detected by ET Open rules"},
-  "lab_vsftpd_exploit": {"victims": ["192.168.56.101"], "attackers": ["192.168.56.1"], "expected_true_incidents": 1},
-  "benign_browsing_01": {"victims": [], "attackers": [], "expected_true_incidents": 0},
-  "benign_browsing_02": {"victims": [], "attackers": [], "expected_true_incidents": 0}
+  "2024-11-26_nemotodes": {
+    "victims": [
+      "10.11.26.183"
+    ],
+    "attackers": [
+      "194.180.191.64",
+      "104.26.1.231"
+    ],
+    "expected_true_incidents": 1
+  },
+  "2026-01-31_lumma": {
+    "victims": [
+      "10.1.21.58"
+    ],
+    "attackers": [
+      "153.92.1.49"
+    ],
+    "expected_true_incidents": 1
+  },
+  "2026-02-28_easyas123": {
+    "victims": [
+      "10.2.28.88"
+    ],
+    "attackers": [
+      "45.131.214.85"
+    ],
+    "expected_true_incidents": 1
+  },
+  "2026-08-09_firsttolast": {
+    "victims": [
+      "172.16.8.49"
+    ],
+    "not_infected": [
+      "172.16.8.53"
+    ],
+    "attackers": [
+      "172.64.155.76",
+      "146.59.71.167",
+      "38.182.168.246",
+      "45.130.41.161",
+      "172.67.162.153",
+      "121.54.163.148",
+      "173.46.81.201"
+    ],
+    "expected_true_incidents": 1
+  },
+  "2026-09-11_kongtuke": {
+    "victims": [
+      "10.9.11.135"
+    ],
+    "attackers": [],
+    "expected_true_incidents": 1,
+    "note": "attacker IP not published for this exercise; host match plus .cfd domain lookup is the evidence"
+  },
+  "2026-10-01_natureforce": {
+    "victims": [
+      "10.10.1.128"
+    ],
+    "attackers": [
+      "107.175.82.242",
+      "195.63.128.106"
+    ],
+    "expected_true_incidents": 1
+  },
+  "lab_nmap_scan": {
+    "victims": [
+      "192.168.56.101"
+    ],
+    "attackers": [
+      "192.168.56.1"
+    ],
+    "expected_true_incidents": 0,
+    "note": "attack occurred, zero usable alerts - not detected by ET Open rules"
+  },
+  "lab_hydra_ssh": {
+    "victims": [
+      "192.168.56.101"
+    ],
+    "attackers": [
+      "192.168.56.1"
+    ],
+    "expected_true_incidents": 0,
+    "note": "attack occurred, zero usable alerts - not detected by ET Open rules"
+  },
+  "lab_vsftpd_exploit": {
+    "victims": [
+      "192.168.56.101"
+    ],
+    "attackers": [
+      "192.168.56.1"
+    ],
+    "expected_true_incidents": 1
+  },
+  "benign_browsing_01": {
+    "victims": [],
+    "attackers": [],
+    "expected_true_incidents": 0
+  },
+  "benign_browsing_02": {
+    "victims": [],
+    "attackers": [],
+    "expected_true_incidents": 0
+  },
+  "lab_noise_tcpconnect": {
+    "victims": [],
+    "attackers": [],
+    "expected_true_incidents": 0,
+    "note": "background scanning noise, own lab, no compromise attempted"
+  },
+  "lab_noise_udpscan": {
+    "victims": [],
+    "attackers": [],
+    "expected_true_incidents": 0,
+    "note": "background scanning noise, own lab, no compromise attempted"
+  },
+  "lab_noise_ackscan": {
+    "victims": [],
+    "attackers": [],
+    "expected_true_incidents": 0,
+    "note": "background scanning noise, own lab, no compromise attempted"
+  },
+  "lab_noise_finscan": {
+    "victims": [],
+    "attackers": [],
+    "expected_true_incidents": 0,
+    "note": "background scanning noise, own lab, no compromise attempted"
+  },
+  "lab_noise_xmasscan": {
+    "victims": [],
+    "attackers": [],
+    "expected_true_incidents": 0,
+    "note": "background scanning noise, own lab, no compromise attempted"
+  },
+  "lab_noise_nullscan": {
+    "victims": [],
+    "attackers": [],
+    "expected_true_incidents": 0,
+    "note": "background scanning noise, own lab, no compromise attempted"
+  },
+  "lab_noise_fragscan": {
+    "victims": [],
+    "attackers": [],
+    "expected_true_incidents": 0,
+    "note": "background scanning noise, own lab, no compromise attempted"
+  },
+  "lab_noise_versionscan": {
+    "victims": [],
+    "attackers": [],
+    "expected_true_incidents": 0,
+    "note": "background scanning noise, own lab, no compromise attempted"
+  },
+  "lab_noise_pingsweep": {
+    "victims": [],
+    "attackers": [],
+    "expected_true_incidents": 0,
+    "note": "background scanning noise, own lab, no compromise attempted"
+  }
 }
