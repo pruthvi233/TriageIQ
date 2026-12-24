@@ -6,7 +6,8 @@ import requests
 from triage.prompts import SYSTEM_PROMPT, build_user_prompt
 from triage.validate import validate_technique
 
-OLLAMA_URL = "http://localhost:11434/api/chat"
+import os
+OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434/api/chat")
 MODEL = "qwen2.5:3b"
 
 
