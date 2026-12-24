@@ -19,3 +19,4 @@ logs/
 # models
 models/*.pkl
 models/*.joblib
+.docker-ollama-data/

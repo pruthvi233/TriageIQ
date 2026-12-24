@@ -1,0 +1,34 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["container-ollama"]
+    ports:
+      - "11434:11434"
+    volumes:
+      - ${TRIAGEIQ_OLLAMA_MOUNT:-./.docker-ollama-data}:/root/.ollama
+
+  triageiq:
+    build: .
+    environment:
+      - OLLAMA_URL=${TRIAGEIQ_OLLAMA_URL:-http://ollama:11434/api/chat}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./data:/app/data
+      - ./results:/app/results
+    command: >
+      bash -c "
+      sleep 3 &&
+      if ! curl -s \$${OLLAMA_URL%/api/chat}/api/tags | grep -q qwen2.5; then
+        echo '[*] Model not found, pulling qwen2.5:3b (this may take a few minutes)...' &&
+        curl -s \$${OLLAMA_URL%/api/chat}/api/pull -d '{\"name\":\"qwen2.5:3b\"}' | tail -1;
+      else
+        echo '[*] qwen2.5:3b already present, skipping download.';
+      fi &&
+      python -m pipeline.correlate &&
+      python -m pipeline.label &&
+      python -m models.features &&
+      python -m models.evaluate &&
+      python -m models.explain &&
+      python -m triage.run
+      "
